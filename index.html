@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mis Finanzas</title>
+<meta name="description" content="Lanzador de Mis Finanzas: abre la web personal de finanzas de Camila.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#260a0f">
+<meta name="apple-mobile-web-app-title" content="Mis Finanzas">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script>
+// Lanzador: la primera visita muestra cómo agregarlo a la pantalla de inicio.
+// Al abrirlo desde el ícono (?app=1, en una visita nueva) va directo a la web.
+(function () {
+  var WEB = "https://script.google.com/macros/s/AKfycbwJAkaryh2IP6vwb30Q4MfsBoArHtRdw1prloKhdE7pskLUnCzJnAxX-W3jxxc_J28Ihw/exec";
+  var ss = null; try { ss = window.sessionStorage; } catch (e) {}
+  var desdeIcono = /[?&]app=1/.test(location.search);
+  var yaVisto = false; try { yaVisto = !!(ss && ss.getItem("mf_visto")); } catch (e) {}
+  if (desdeIcono && !yaVisto) { location.replace(WEB); return; }
+  try { ss && ss.setItem("mf_visto", "1"); } catch (e) {}
+  if (!desdeIcono) { try { history.replaceState(null, "", location.pathname + "?app=1"); } catch (e) {} }
+  window.MF_WEB = WEB;
+})();
+</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#260a0f;color:#ffe3e8;font:500 17px/1.5 system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom))}
+main{max-width:420px;width:100%;text-align:center;display:grid;gap:18px;justify-items:center}
+img{width:min(180px,46vw);height:auto;border-radius:22%;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.02em;color:#ff6b5f}
+.btn{display:block;width:100%;min-height:54px;line-height:54px;border-radius:999px;background:#e0352b;color:#fff;font-weight:800;text-decoration:none;font-size:18px}
+.pasos{background:#3a1419;border-radius:20px;padding:16px 18px;text-align:left;width:100%}
+.pasos h2{margin:0 0 8px;font-size:16px;color:#fbb9d3}
+.pasos ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.mut{color:#d9a5ab;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="Mariposa de Mis Finanzas sobre monedas">
+  <h1>Mis Finanzas</h1>
+  <a class="btn" id="abrir" href="#">Abrir mis finanzas</a>
+  <div class="pasos" id="pasos">
+    <h2 id="pt">Instálala en tu celular</h2>
+    <ol id="pl"></ol>
+  </div>
+  <p class="mut">Tus datos no están aquí: esta página solo abre tu web, que pide tu cuenta de Google.</p>
+</main>
+<script>
+(function () {
+  document.getElementById("abrir").href = window.MF_WEB;
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua), chromeIOS = /CriOS/.test(ua);
+  var pasos = ios && chromeIOS ? ["Toca el botón Compartir (el cuadrado con flecha) arriba a la derecha, junto a la barra de direcciones.", "Elige «Agregar a pantalla de inicio».", "Toca «Agregar». Aparecerá la mariposa en tu pantalla."]
+    : ios ? ["Toca Compartir (el cuadrado con flecha) en la barra de abajo.", "Elige «Agregar a inicio».", "Toca «Agregar». Aparecerá la mariposa en tu pantalla."]
+    : android ? ["Toca los tres puntos ⋮ arriba a la derecha.", "Elige «Agregar a la pantalla principal» (o «Instalar app»).", "Toca «Agregar». Aparecerá la mariposa en tu pantalla."]
+    : ["Abre esta página en tu celular.", "Usa «Agregar a pantalla de inicio» desde el menú del navegador.", "Desde la compu, simplemente guárdala en favoritos."];
+  var ol = document.getElementById("pl");
+  pasos.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+})();
+</script>
+</body>
+</html>
